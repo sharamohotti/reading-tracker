@@ -1,0 +1,142 @@
+console.log('tracker.js is connected');
+
+async function loadShelves() {
+  const response = await fetch('/books');
+  const books = await response.json();
+
+  const wantToRead = document.querySelector('#want-to-read');
+  const currentlyReading = document.querySelector('#currently-reading');
+  const finished = document.querySelector('#finished');
+
+ 
+  wantToRead.innerHTML = '';
+  currentlyReading.innerHTML = '';
+  finished.innerHTML = '';
+
+  books.forEach((book) => {
+    const item = document.createElement('li');
+
+    const name = document.createElement('h4');
+    name.textContent = book.title;
+
+    const author = document.createElement('p');
+    author.textContent = book.author;
+
+    item.appendChild(name);
+    item.appendChild(author);
+
+       
+    let buttonText;
+    let nextShelf;
+
+    if (book.shelf === 'want-to-read') {
+      buttonText = 'Start';
+      nextShelf = 'currently-reading';
+    } else if (book.shelf === 'currently-reading') {
+      buttonText = 'Mark done';
+      nextShelf = 'finished';
+    }
+
+    if (nextShelf) {
+      const moveButton = document.createElement('button');
+      moveButton.textContent = buttonText;
+
+      moveButton.addEventListener('click', async () => {
+        const response = await fetch(`/books/${book.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ shelf: nextShelf }),
+        });
+
+        if (response.ok) {
+          loadShelves();            
+        } else {
+          moveButton.textContent = 'Error – try again';
+        }
+      });
+
+      item.appendChild(moveButton);
+    }
+
+    if (book.shelf === 'want-to-read') {
+      wantToRead.appendChild(item);
+    } else if (book.shelf === 'currently-reading') {
+      currentlyReading.appendChild(item);
+    } else if (book.shelf === 'finished') {
+      finished.appendChild(item);
+    }
+  });
+}
+
+
+loadShelves();
+
+
+
+const searchForm = document.querySelector('#search-form');
+const searchInput = document.querySelector('#search-input');
+const resultsBox = document.querySelector('#search-results');
+
+searchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const query = searchInput.value.trim();
+  if (!query) return;
+
+  const response = await fetch(`/search?q=${encodeURIComponent(query)}`);
+  const books = await response.json();
+
+  resultsBox.innerHTML = '';             
+
+  books.forEach((book) => {
+    const card = document.createElement('div');
+    card.classList.add('book-card');
+
+    
+    if (book.cover_id) {
+      const img = document.createElement('img');
+      img.src = `https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg`;
+      img.alt = book.title;
+      card.appendChild(img);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.classList.add('cover-placeholder');
+      card.appendChild(placeholder);
+    }
+
+    const name = document.createElement('h3');
+    name.textContent = book.title;
+
+    const author = document.createElement('p');
+    author.textContent = book.author ?? 'Unknown author';
+
+    const year = document.createElement('p');
+    year.textContent = book.first_publish_year ?? 'Year unknown';
+
+    const addToShelfButton = document.createElement('button');
+    addToShelfButton.textContent = '+ Add to Shelf';
+
+    addToShelfButton.addEventListener('click', async () => {
+      const response = await fetch('/books', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(book),
+      });
+
+      if (response.ok) {
+        addToShelfButton.textContent = 'Added ✓';
+        addToShelfButton.disabled = true;
+        loadShelves();
+      } else {
+        addToShelfButton.textContent = 'Error – try again';
+      }
+    });
+
+    card.appendChild(name);
+    card.appendChild(author);
+    card.appendChild(year);
+    card.appendChild(addToShelfButton);
+
+    resultsBox.appendChild(card);
+  });
+});

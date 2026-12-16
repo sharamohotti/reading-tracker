@@ -143,7 +143,7 @@ app.get('/search', async (req, res) => {
     // 4. Keep only what the front end needs, renamed to our column names
     const books = apiData.docs.map((item) => {
       return {
-        ol_key: item.id,
+        ol_key: item.key,
         title: item.title,
         author: item.author_name?.[0] ?? null,
         cover_id: item.cover_i ?? null,
