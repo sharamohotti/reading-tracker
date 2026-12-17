@@ -2,7 +2,6 @@ console.log("tracker.js is connected");
 
 let finishedChart;
 
-
 async function loadShelves() {
   const response = await fetch("/books");
   const books = await response.json();
@@ -17,6 +16,17 @@ async function loadShelves() {
 
   books.forEach((book) => {
     const item = document.createElement("li");
+    if (book.cover_id) {
+      const img = document.createElement("img");
+      img.src = `https://covers.openlibrary.org/b/id/${book.cover_id}-S.jpg`;
+      img.alt = book.title;
+      item.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.classList.add("cover-placeholder");
+      img.classList.add("shelf-cover");
+      item.appendChild(placeholder);
+    }
 
     const name = document.createElement("h4");
     name.textContent = book.title;
@@ -78,20 +88,20 @@ async function loadShelves() {
 loadShelves();
 
 function getReadingGoal() {
-  return Number(localStorage.getItem('readingGoal')) || 20;
+  return Number(localStorage.getItem("readingGoal")) || 20;
 }
 
-const goalForm = document.querySelector('#reading-goal-form');
-const goalInput = document.querySelector('#reading-goal-input');
+const goalForm = document.querySelector("#reading-goal-form");
+const goalInput = document.querySelector("#reading-goal-input");
 
 goalInput.value = getReadingGoal();
 
-goalForm.addEventListener('submit', (event) => {
+goalForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const newGoal = Number(goalInput.value);
   if (newGoal > 0) {
-    localStorage.setItem('readingGoal', newGoal);
-    loadShelves();                 
+    localStorage.setItem("readingGoal", newGoal);
+    loadShelves();
   }
 });
 
@@ -131,6 +141,7 @@ searchForm.addEventListener("submit", async (event) => {
       placeholder.classList.add("cover-placeholder");
       card.appendChild(placeholder);
     }
+
 
     const name = document.createElement("h3");
     name.textContent = book.title;
