@@ -1,5 +1,7 @@
 console.log('tracker.js is connected');
 
+let finishedChart;   
+
 async function loadShelves() {
   const response = await fetch('/books');
   const books = await response.json();
@@ -66,6 +68,8 @@ async function loadShelves() {
       finished.appendChild(item);
     }
   });
+
+  drawFinishedChart(books);
 }
 
 
@@ -151,3 +155,37 @@ searchForm.addEventListener('submit', async (event) => {
   });
 });
 
+function drawFinishedChart(recipes) {
+  const thisYear = new Date().getFullYear();
+  const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];  
+
+  recipes.forEach((recipe) => {
+    if (book.finished_on) {
+      const year = Number(book.finished_on.slice(0, 4));
+      const month = Number(book.finished_on.slice(5, 7)) - 1;
+      if (year === thisYear) {
+        counts[month] = counts[month] + 1;
+      }
+    }
+  });
+
+  if (finishedChart) {
+    finishedChart.destroy();  
+  }
+
+  const canvas = document.querySelector('#monthly-reading-chart');
+  finishedChart = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      datasets: [{
+        label: 'Books finished',
+        data: counts,
+        backgroundColor: '#113f67',
+      }],
+    },
+    options: {
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+    },
+  });
+}
