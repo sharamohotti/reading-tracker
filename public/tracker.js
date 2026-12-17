@@ -142,7 +142,6 @@ searchForm.addEventListener("submit", async (event) => {
       card.appendChild(placeholder);
     }
 
-
     const name = document.createElement("h3");
     name.textContent = book.title;
 
