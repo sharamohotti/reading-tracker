@@ -27,9 +27,9 @@ Link: https://github.com/sharamohotti/reading-tracker/blob/main/docs/developer-m
 
 ### 2. Clone and install dependencies:
 
-`git clone https://github.com/sharamohotti/reading-tracker.git`
-`cd reading tracker`
-`npm install`
+- `git clone https://github.com/sharamohotti/reading-tracker.git`
+- `cd reading tracker`
+- `npm install`
 
 `npm install` will install the following packages:
 - `@supabase/supabase-js`: Supabase database client 
@@ -59,7 +59,7 @@ Link: https://github.com/sharamohotti/reading-tracker/blob/main/docs/developer-m
 - make sure Data API is enabled for the table
 - turn on RLS and add SELECT, INSERT, and UPDATE policies for `anon`
 
-### 4. Create `env.` file
+### 4. Create `.env` file
 Add a file named `.env` ninto the reading tracker file (outside public). Add the following to the file:
 
 - `SUPABASE_URL` = project-url
@@ -67,7 +67,7 @@ Add a file named `.env` ninto the reading tracker file (outside public). Add the
 
 (Both of these values can be found under under API keys in Project Settings within Supabase.)
 
-- create a file called `gitignore` and add write `.env` on the first line
+- create a file called `.gitignore` and add write `.env` on the first line
 
 
 ## Running Application
@@ -82,7 +82,7 @@ Add a file named `.env` ninto the reading tracker file (outside public). Add the
 ## Tests
 No automated tests have been designed yet. To test whether the application was successfully adding to books to memory with the shelves, the Supabase Table were manually checked to confirm whether the books showed up as new rows.
 
-## API Tests
+## API Endpoints
 
 | Method | Path | Request | What it does | 
 |---|---|---|---|
@@ -103,7 +103,7 @@ https://covers.openlibrary.org/b/id/{cover_id}-M.jpg
 - Book search spelling cannot have any spelling mistakes or the application will be unable to pull up the correct books, or in most cases no books at all. Requires strict matching.
 
 
-## 8. Roadmap for Future Development
+## Roadmap for Future Development
 
 1. **User accounts** : Can be possible if we incorporate Supabase Auth, so each reader has their own shelves, with RLS policies limited to each user's rows.
 2. **Remove books** : Add a `DELETE /books/:id` endpoint and a remove button.
