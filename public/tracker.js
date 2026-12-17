@@ -1,5 +1,3 @@
-console.log("tracker.js is connected");
-
 let finishedChart;
 
 async function loadShelves() {

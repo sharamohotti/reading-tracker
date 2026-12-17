@@ -34,7 +34,6 @@ app.get("/books", async (req, res) => {
       message: "An error occurred when attempting to retrieve your data",
     });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
 });
