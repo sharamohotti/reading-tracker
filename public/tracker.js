@@ -127,6 +127,16 @@ searchForm.addEventListener('submit', async (event) => {
         addToShelfButton.textContent = 'Added ✓';
         addToShelfButton.disabled = true;
         loadShelves();
+
+        Toastify({
+          text: 'Book Added to Want to Read!',
+          duration: 3000,
+          gravity: 'bottom',
+          position: 'right',
+          style: {
+            background: '#38598b',
+          },
+        }).showToast();
       } else {
         addToShelfButton.textContent = 'Error – try again';
       }
@@ -140,3 +150,4 @@ searchForm.addEventListener('submit', async (event) => {
     resultsBox.appendChild(card);
   });
 });
+
