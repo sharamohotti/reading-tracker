@@ -129,8 +129,8 @@ button:hover {
 }
 
 .shelf ul {
-  list-style: none; /* no bullet dots */
-  padding: 0; /* no default indent */
+  list-style: none;
+  padding: 0;
 }
 
 .shelf li {
@@ -162,4 +162,10 @@ button:hover {
 
 .hidden {
   display: none;
+}
+
+.search-message {
+  text-align: center;
+  margin: 40px 0;
+  grid-column: 1 / -1;
 }

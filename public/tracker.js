@@ -91,6 +91,13 @@ searchForm.addEventListener("submit", async (event) => {
 
   resultsBox.innerHTML = "";
 
+  if (books.length === 0) {
+    const message = document.createElement("p");
+    message.classList.add("search-message");
+    message.textContent = "No books found. Try another search.";
+    resultsBox.appendChild(message);
+  }
+
   books.forEach((book) => {
     const card = document.createElement("div");
     card.classList.add("book-card");
