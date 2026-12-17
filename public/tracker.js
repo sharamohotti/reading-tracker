@@ -159,7 +159,7 @@ function drawFinishedChart(recipes) {
   const thisYear = new Date().getFullYear();
   const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];  
 
-  recipes.forEach((recipe) => {
+  books.forEach((book) => {
     if (book.finished_on) {
       const year = Number(book.finished_on.slice(0, 4));
       const month = Number(book.finished_on.slice(5, 7)) - 1;
