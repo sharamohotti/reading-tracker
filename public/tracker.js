@@ -71,6 +71,9 @@ async function loadShelves() {
 
   drawFinishedChart(books);
   updateGoal(books)
+  limitList(wantToRead, 5);
+  limitList(currentlyReading, 5);
+  limitList(finished, 5);
 }
 
 
@@ -203,4 +206,40 @@ function updateGoal(books) {
   document.querySelector('#yearly-reading-progress').max = goal;
   document.querySelector('#yearly-reading-text').textContent =
     `${finishedThisYear} out of ${goal} books read`;
+}
+
+function limitList(list, limit) {
+  // Remove an old "See more" button from a previous reload, if any
+  const oldButton = list.parentElement.querySelector('.see-more');
+  if (oldButton) {
+    oldButton.remove();
+  }
+
+  const items = list.querySelectorAll('li');
+  if (items.length <= limit) return;
+
+  // Hide everything after the first `limit` items
+  items.forEach((item, index) => {
+    if (index >= limit) {
+      item.classList.add('hidden');
+    }
+  });
+
+  const hiddenCount = items.length - limit;
+  const button = document.createElement('button');
+  button.classList.add('see-more');
+  button.textContent = `See more (${hiddenCount})`;
+
+  button.addEventListener('click', () => {
+    items.forEach((item, index) => {
+      if (index >= limit) {
+        item.classList.toggle('hidden');
+      }
+    });
+    button.textContent = button.textContent.startsWith('See more')
+      ? 'See less'
+      : `See more (${hiddenCount})`;
+  });
+
+  list.parentElement.appendChild(button);
 }
