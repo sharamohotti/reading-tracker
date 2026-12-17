@@ -18,6 +18,7 @@ The application functions perfectly on Chrome and Safari, other browsers are yet
 
 ## Developer Manual
 
+Link: https://github.com/sharamohotti/reading-tracker/blob/main/docs/developer-manual.md
 
 
 ## Installation
