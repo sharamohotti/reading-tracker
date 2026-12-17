@@ -2,6 +2,7 @@ console.log("tracker.js is connected");
 
 let finishedChart;
 
+
 async function loadShelves() {
   const response = await fetch("/books");
   const books = await response.json();
@@ -75,6 +76,24 @@ async function loadShelves() {
 }
 
 loadShelves();
+
+function getReadingGoal() {
+  return Number(localStorage.getItem('readingGoal')) || 20;
+}
+
+const goalForm = document.querySelector('#reading-goal-form');
+const goalInput = document.querySelector('#reading-goal-input');
+
+goalInput.value = getReadingGoal();
+
+goalForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const newGoal = Number(goalInput.value);
+  if (newGoal > 0) {
+    localStorage.setItem('readingGoal', newGoal);
+    loadShelves();                 
+  }
+});
 
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
@@ -211,7 +230,7 @@ function drawFinishedChart(books) {
 }
 
 function updateGoal(books) {
-  const goal = 50;
+  const goal = getReadingGoal();
   const thisYear = new Date().getFullYear();
 
   const finishedThisYear = books.filter(
