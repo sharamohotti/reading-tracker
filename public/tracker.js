@@ -32,10 +32,10 @@ async function loadShelves() {
     let nextShelf;
 
     if (book.shelf === 'want-to-read') {
-      buttonText = 'Start';
+      buttonText = 'Start Reading';
       nextShelf = 'currently-reading';
     } else if (book.shelf === 'currently-reading') {
-      buttonText = 'Mark done';
+      buttonText = 'Mark Finished';
       nextShelf = 'finished';
     }
 
@@ -70,6 +70,7 @@ async function loadShelves() {
   });
 
   drawFinishedChart(books);
+  updateGoal(books)
 }
 
 
@@ -155,14 +156,14 @@ searchForm.addEventListener('submit', async (event) => {
   });
 });
 
-function drawFinishedChart(recipes) {
+function drawFinishedChart(books) {
   const thisYear = new Date().getFullYear();
   const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];  
 
   books.forEach((book) => {
-    if (book.finished_on) {
-      const year = Number(book.finished_on.slice(0, 4));
-      const month = Number(book.finished_on.slice(5, 7)) - 1;
+    if (book.finished_at) {
+      const year = Number(book.finished_at.slice(0, 4));
+      const month = Number(book.finished_at.slice(5, 7)) - 1;
       if (year === thisYear) {
         counts[month] = counts[month] + 1;
       }
@@ -188,4 +189,18 @@ function drawFinishedChart(recipes) {
       scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
     },
   });
+}
+
+function updateGoal(books) {
+  const goal = 50;
+  const thisYear = new Date().getFullYear();
+
+  const finishedThisYear = books.filter((book) =>
+    book.finished_at && Number(book.finished_at.slice(0, 4)) === thisYear
+  ).length;
+
+  document.querySelector('#yearly-reading-progress').value = finishedThisYear;
+  document.querySelector('#yearly-reading-progress').max = goal;
+  document.querySelector('#yearly-reading-text').textContent =
+    `${finishedThisYear} out of ${goal} books read`;
 }
