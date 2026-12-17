@@ -74,7 +74,7 @@ Add a file named `.env` ninto the reading tracker file (outside public). Add the
 
 - Run `npm start` in terminal and open localhost:3000 in browser
 
-**Deploying** : 
+### Deploying
 1. Import Github repo into Vercel and add the two environmental variables from `.env`, SUPABASE_URL and SUPABASE_KEY
 2. Click deploy
 3. Constantly push to git so that Vercel can redeploy and update its server.
@@ -88,7 +88,7 @@ No automated tests have been designed yet. To test whether the application was s
 |---|---|---|---|
 | GET | `/books` | — | Returns all saved books, most recently finished first | 
 | POST | `/books` | JSON body: `ol_key`, `title`, `author`, `cover_id`, `first_publish_year` | Saves a book to Want to Read | 
-| PATCH | `/books/:id` | JSON body: `shelf` | Moves a book to another shelf; sets `finished_at` when finished, clears it otherwise | 
+| PATCH | `/books/:id` | JSON body: `shelf` | Moves a book to another shelf; sets `finished_at` when finished, clears it otherwise. Valid shelf values limited to: `want-to-read`, `currently-reading`, and `finished` | 
 | GET | `/search?q=` | Query: search text | Searches Open Library and returns up to 10 simplified results | 
 
 ### Cover Images
